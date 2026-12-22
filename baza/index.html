@@ -1,0 +1,84 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Тихая верста: домики у реки (пример сайта)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Oranienbaum&display=swap" rel="stylesheet">
+<style>
+:root{--night:#12292e;--pine:#1d4a4a;--mist:#e4ecea;--snow:#f6f9f8;--ember:#f08a3c;--ink:#142325;--mute:#4c6265;--line:#c3d1cf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--snow);color:var(--ink);font:400 17px/1.55 "Golos Text",Arial,sans-serif}
+h1,h2,h3{font-family:Oranienbaum,Georgia,serif;font-weight:400;margin:0;line-height:1.02;text-wrap:balance}h2{font-size:clamp(38px,7vw,68px)}h3{font-size:30px}p{margin:0}
+.demo{background:var(--night);color:#cfe0de;font-size:14px;padding:9px 20px;text-align:center}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}section{padding:84px 0}
+.hero{position:relative;min-height:min(860px,calc(100svh - 38px));display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#fff;background:var(--night)}
+.hero svg.sc{position:absolute;inset:0;width:100%;height:100%}
+.top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px}.top a{color:#fff;text-decoration:none}.top nav{display:flex;gap:22px}
+.title{position:relative;padding:0 20px;margin-top:2vh}.title h1{font-size:clamp(66px,16vw,190px);line-height:.86;letter-spacing:-.02em;text-shadow:0 2px 24px rgba(10,30,34,.35)}.title p{font-size:clamp(18px,2.4vw,23px);max-width:25em;margin-top:clamp(24px,4vw,44px);text-shadow:0 1px 10px rgba(10,30,34,.55)}
+.day{position:relative;margin:auto 20px 22px;background:rgba(12,32,36,.82);border-radius:16px;padding:18px 20px 14px;max-width:640px}
+.day output{font-family:Oranienbaum,serif;font-size:38px;line-height:1;font-variant-numeric:tabular-nums}.day .r{display:flex;gap:18px;align-items:center;min-height:52px}.day label{display:block;font-size:14px;color:#cfe0de}
+input[type=range]{width:100%;height:36px;accent-color:var(--ember);margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:12px;border:0;background:var(--ember);color:#1b1006;font:600 17px "Golos Text",Arial,sans-serif;text-decoration:none;cursor:pointer}.btn:hover{background:#ffa055}
+:focus-visible{outline:3px solid #0d6d78;outline-offset:3px}.hero :focus-visible{outline-color:#fff}
+.houses{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px;margin-top:38px}.house{background:var(--mist);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.house svg{width:100%;height:230px;display:block}.house div{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}.house p{color:var(--mute)}.house b{font-weight:600;margin-top:auto;font-size:19px}
+.book{background:var(--pine);color:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:34px;align-items:start}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}.f label{font-size:15px;color:#d5e5e2}.f .w{grid-column:1/3}
+.f input,.f select{display:block;width:100%;margin-top:6px;height:50px;border-radius:10px;border:1px solid #7fa3a0;background:#fff;color:var(--ink);font:400 17px "Golos Text",Arial;padding:0 12px;min-width:0}
+.ck{display:flex!important;gap:12px;align-items:center;min-height:44px;font-size:17px!important;color:#fff!important}.ck input{width:22px;height:22px;margin:0;accent-color:var(--ember)}
+.sum{border-top:1px solid #6d9692;padding-top:18px}.sum strong{display:block;font:400 clamp(48px,8vw,76px)/1 Oranienbaum,serif;font-variant-numeric:tabular-nums}.sum ul{list-style:none;padding:0;margin:18px 0}.sum li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid #3f6d6a}
+.msg{white-space:pre-wrap;background:#fff;color:var(--ink);border-radius:12px;padding:16px;margin-top:16px}.err{color:#ffd0a8;min-height:26px}
+.two{display:grid;grid-template-columns:1fr 1.3fr;gap:48px}details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:19px}details p{padding:0 0 20px;color:var(--mute);max-width:36em}
+footer{background:var(--night);color:#cfe0de;padding:44px 0}footer a{color:#fff}
+@media(max-width:820px){.top nav{display:none}.houses,.grid,.two{grid-template-columns:1fr}.grid,.two{gap:30px}section{padding:60px 0}.house svg{height:200px}.day{margin-left:12px;margin-right:12px}#gr,#t1{transform:translateY(-50px)}#cab{transform:translate(-262px,-50px)}}
+@media(prefers-reduced-motion:no-preference){.smoke{animation:s 7s ease-in-out infinite alternate}@keyframes s{to{transform:translateX(14px)}}}
+</style></head><body>
+<div class="demo">Пример сайта для базы отдыха. Название, цены и условия вымышлены</div>
+<header class="hero" id="top">
+<svg class="sc" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1"/><stop id="s2" offset="1"/></linearGradient><radialGradient id="gl"><stop stop-color="#ffb45e" stop-opacity=".75"/><stop offset="1" stop-color="#ffb45e" stop-opacity="0"/></radialGradient></defs>
+<rect width="1440" height="860" fill="url(#sky)"/><g id="stars" fill="#fff"></g><circle id="sun" r="44"/>
+<path id="m1" d="M0 470 150 350 260 420 430 250 560 380 680 300 850 440 1010 270 1150 390 1290 310 1440 430V860H0Z"/>
+<path d="M430 250 476 296 440 330 408 300 380 326 366 312ZM1010 270 1056 308 1024 338 990 312 960 334 948 327Z" fill="#fff" opacity=".7"/>
+<path id="m2" d="M0 580 190 470 350 550 540 440 760 570 930 480 1120 560 1290 470 1440 550V860H0Z"/>
+<g id="t1"></g><rect id="gr" y="690" width="1440" height="170"/><path id="rv" d="M0 800C300 760 480 812 760 786S1240 760 1440 792V860H0Z"/>
+<g id="cab"></g></svg>
+<div class="top"><a href="#top">Тихая верста</a><nav><a href="#doma">Домики</a><a href="#bron">Цены и бронь</a><a href="#vopros">Вопросы</a></nav><a href="#bron">Выбрать даты</a></div>
+<div class="title"><h1>Тихая<br>верста</h1><p>Пять домиков у горной реки. Баня на дровах, чан под звёздами и до соседей сто шагов</p></div>
+<div class="day"><div class="r"><output id="tm" for="h"></output><p id="tx"></p></div><label for="h">Проведите день у нас: сдвиньте время</label><input id="h" type="range" min="6" max="23" step="0.5" value="18.5"></div>
+</header>
+<main>
+<section id="doma"><div class="wrap"><h2>Три домика на выбор</h2><div class="houses" id="hs"></div></div></section>
+<section class="book" id="bron"><div class="wrap"><h2>Сколько выйдет</h2><div class="grid"><form class="f" id="fm">
+<label>Заезд<input type="date" id="d1" required></label><label>Выезд<input type="date" id="d2" required></label>
+<label class="w">Домик<select id="hv"></select></label><label class="w">Сколько вас<input type="number" id="g" min="1" max="8" value="2" inputmode="numeric"></label>
+<label class="ck w"><input type="checkbox" id="b" checked>Баня на дровах, 3 часа, 4 500 ₽</label><label class="ck w"><input type="checkbox" id="c">Чан под звёздами, вечер, 5 000 ₽</label></form>
+<div class="sum" aria-live="polite"><strong id="tot"></strong><ul id="ln"></ul><p class="err" id="er"></p><button class="btn" id="go">Собрать заявку</button><div id="out"></div></div></div></div></section>
+<section id="vopros"><div class="wrap two"><h2>Что спрашивают до приезда</h2><div>
+<details open><summary>Проедет ли обычная машина?</summary><p>Да. До ворот асфальт, последние 300 метров грунтовка. Зимой чистим её каждое утро.</p></details>
+<details><summary>Можно с собакой?</summary><p>Можно. Скажите заранее, поставим миску и постелем плед.</p></details>
+<details><summary>Есть связь и интернет?</summary><p>Wi-Fi есть в каждом домике. Мобильная связь лучше всего ловит у бани.</p></details>
+<details><summary>Что взять с собой?</summary><p>Продукты и удобную обувь. Посуда, полотенца, дрова и специи уже в домике.</p></details>
+<details><summary>А если планы поменяются?</summary><p>За 7 дней до заезда вернём предоплату целиком. Позже перенесём бронь на другие даты.</p></details></div></div></section></main>
+<footer><div class="wrap"><p>Это пример. Для вашей базы сюда встанут ваши фото, цены и контакты.</p><p style="margin-top:8px">Сайт сделала <a href="https://pixellord.ru">Валерия Леванова</a></p></div></footer>
+<script>
+const $=i=>document.getElementById(i),NS=n=>Math.round(n).toLocaleString("ru-RU")+" ₽";
+const K=[[6,"#33566b","#e6b7a0","#6d8797","#3d6068","#234a4b","#2c5553",.5],[9,"#79b2c9","#dcebea","#8fb0ba","#4f7f80","#2b5f58","#46796a",0],[14,"#5aa3c4","#d5ebee","#86abb8","#4a7d7c","#28605a","#4a806c",0],[18,"#3f6d8a","#f2b283","#6c8494","#3a6068","#1f4b4b","#2f5e57",.7],[20,"#1d3c55","#c27a5e","#41596c","#274850","#163a3d","#1f4745",1],[23,"#0a1a28","#24465a","#1f3a4a","#17323b","#0e282c","#14343a",1]];
+const mix=(a,b,t)=>"#"+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,"0")).join("");
+const D=[[6,"Туман над рекой. Кофе на террасе, пока все спят"],[9,"Завтрак можно заказать в домик, корзину принесём к двери"],[11,"Тропа к водопаду начинается за баней, идти сорок минут"],[14,"Обед на мангале. Дрова и решётка уже ждут"],[17,"Топим баню. К семи она прогреется"],[19,"Чан, пар и горы, которые становятся синими"],[21,"Включаем гирлянду на террасе. Фонарей вокруг нет"],[22.5,"Тихо. Слышно только реку"]];
+let st="";for(let i=0;i<70;i++)st+=`<circle cx="${(i*397)%1440}" cy="${(i*173)%400}" r="${1+(i%3)*.6}"/>`;$("stars").innerHTML=st;
+let tr="";for(let i=0;i<46;i++){const x=i*33-20+(i%3)*9,h=90+((i*47)%90);if(x>700&&x<1230&&i%4)continue;tr+=`<path d="M${x} ${706-h}l${h*.24} ${h*.5}h-${h*.1}l${h*.18} ${h*.55}h-${h*.64}l${h*.18}-${h*.55}h-${h*.1}Z"/>`}$("t1").innerHTML=tr;
+const cb=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle class="lit" cx="0" cy="-50" r="170" fill="url(#gl)"/><path class="smoke lit" d="M44-172c-14-26 16-34 4-62s14-34 8-56" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".3"/><path d="M36-170h16v50H36z" fill="#0d2023"/><path d="M-100 0 0-168 100 0Z" fill="#132c2f"/><path d="M-78 0 0-132 78 0Z" fill="#5c3b28"/><path class="win" d="M-52-6 0-96 52-6Z"/><path d="M0-96V0M-30-44H30" stroke="#3b2519" stroke-width="5"/><path d="M-120 0h240v11h-240z" fill="#3b2519"/></g>`;
+$("cab").innerHTML=cb(1180,712,1.0)+cb(940,722,1.25)+cb(1370,726,.8);
+function day(){const h=+$("h").value;let i=0;while(i<K.length-2&&h>K[i+1][0])i++;const a=K[i],b=K[i+1],t=Math.min(1,Math.max(0,(h-a[0])/(b[0]-a[0]))),c=n=>mix(a[n],b[n],t);
+$("s1").setAttribute("stop-color",c(1));$("s2").setAttribute("stop-color",c(2));$("m1").setAttribute("fill",c(3));$("m2").setAttribute("fill",c(4));$("t1").setAttribute("fill",c(5));$("gr").setAttribute("fill",c(5));$("rv").setAttribute("fill",mix(c(2),c(6),.55));
+const l=a[7]*(1-t)+b[7]*t;$("stars").setAttribute("opacity",h>19?Math.min(1,(h-19)/2):0);document.querySelectorAll(".lit").forEach(e=>e.style.opacity=l);document.querySelectorAll(".win").forEach(e=>e.setAttribute("fill",mix("#a9c6c9","#ffc46b",l)));
+const m=h>20,p=m?(h-20)/5:(h-6)/14;$("sun").setAttribute("cx",m?1000+p*260:240+p*900);$("sun").setAttribute("cy",m?230-p*120:470-Math.sin(p*Math.PI)*330);$("sun").setAttribute("fill",m?"#eef4f2":h>16.5||h<8?"#ffc98f":"#fff6d8");$("sun").setAttribute("r",m?30:44);
+$("tm").textContent=Math.floor(h)+":"+(h%1?"30":"00");$("h").setAttribute("aria-valuetext",$("tm").textContent);$("tx").textContent=[...D].reverse().find(d=>h>=d[0])[1]}
+$("h").oninput=day;day();
+const H=[["Семейный","Две спальни, кухня и терраса к реке. Детям отдельный второй этаж",6,9800],["Для двоих","Окно во всю стену, кровать напротив гор",2,6400],["У бани","Гостиная с печкой, до пара двенадцать шагов",4,7900]];
+const art=[`<path d="M60 190V96L170 40 280 96V190Z" fill="#6b4530"/><path d="M40 104 170 34 300 104" fill="none" stroke="#132c2f" stroke-width="16"/><path d="M88 118h66v46H88zM186 118h66v46h-66zM144 66h52v32h-52z" fill="#ffc46b"/><path d="M40 190h260v10H40z" fill="#3b2519"/>`,`<path d="M70 192 170 26 270 192Z" fill="#132c2f"/><path d="M98 192 170 70 242 192Z" fill="#ffc46b"/><path d="M170 70V192M128 140h84" stroke="#3b2519" stroke-width="6"/><path d="M50 192h240v9H50z" fill="#3b2519"/>`,`<path d="M66 190V112h150v78zM216 190v-56h70v56z" fill="#6b4530"/><path d="M50 116 141 62 232 116ZM210 138 286 108 300 138Z" fill="#132c2f"/><path d="M92 134h44v36H92zM158 134h34v56h-34z" fill="#ffc46b"/><path d="M250 60h14v54h-14z" fill="#132c2f"/><path d="M257 52c-8-14 10-18 2-34" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M50 190h260v10H50z" fill="#3b2519"/>`];
+$("hs").innerHTML=H.map((x,i)=>`<article class="house"><svg viewBox="0 0 340 215" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="${["#89b0b5","#3d6673","#c98f6c"][i]}" d="M-400-100H800V215H-400z"/><path fill="${["#5c8a8b","#28505a","#8c6a5c"][i]}" d="M-400 140-260 70-120 130 0 60 110 130 220 50 350 130 480 60 800 140V215H-400Z"/><path fill="#1d4a4a" d="M-400 192H800v30H-400z"/>${art[i]}</svg><div><h3>${x[0]}</h3><p>${x[1]}</p><p>До ${x[2]} гостей</p><b>от ${NS(x[3])} за ночь</b><button class="btn" data-h="${i}">Выбрать</button></div></article>`).join("");
+$("hv").innerHTML=H.map((x,i)=>`<option value="${i}">${x[0]}, до ${x[2]} гостей</option>`).join("");
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),N=new Date();let f=new Date(N);f.setDate(N.getDate()+((5-N.getDay()+7)%7||7));$("d1").min=iso(N);$("d1").value=iso(f);f.setDate(f.getDate()+2);$("d2").value=iso(f);
+function sum(){const a=new Date($("d1").value),b=new Date($("d2").value),n=Math.round((b-a)/864e5),x=H[$("hv").value],g=+$("g").value;let e="";$("out").innerHTML="";
+if(!(n>0))e="Выезд должен быть позже заезда";else if(g<1)e="Укажите, сколько вас";else if(g>x[2])e=`В домике «${x[0]}» помещается до ${x[2]} гостей`;$("er").textContent=e;$("go").disabled=!!e;$("go").style.opacity=e?.5:1;if(e){$("tot").textContent="…";$("ln").innerHTML="";return}
+const L=[[`${x[0]}, ночей: ${n}`,n*x[3]]];if($("b").checked)L.push(["Баня",4500]);if($("c").checked)L.push(["Чан",5000]);const s=L.reduce((q,w)=>q+w[1],0);$("tot").textContent=NS(s);$("ln").innerHTML=L.map(w=>`<li><span>${w[0]}</span><span>${NS(w[1])}</span></li>`).join("");return{s,L,g}}
+$("fm").oninput=sum;$("fm").onsubmit=e=>e.preventDefault();sum();
+$("go").onclick=()=>{const r=sum();if(!r)return;const d=v=>new Date(v).toLocaleDateString("ru-RU",{day:"numeric",month:"long"});$("out").innerHTML='<p class="msg"></p><p style="margin-top:10px">На настоящем сайте эта заявка сразу откроется в вашем Telegram или WhatsApp.</p>';$("out").firstChild.textContent=`Здравствуйте! Хочу приехать с ${d($("d1").value)} по ${d($("d2").value)}, гостей: ${r.g}.\n${r.L.map(w=>w[0]).join("; ")}.\nПосчитали: ${NS(r.s)}. Свободно?`};
+$("hs").onclick=e=>{const i=e.target.dataset.h;if(i==null)return;$("hv").value=i;$("g").value=Math.min($("g").value,H[i][2]);sum();$("bron").scrollIntoView()};
+</script></body></html>
